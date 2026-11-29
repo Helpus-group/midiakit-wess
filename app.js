@@ -10,16 +10,19 @@ const CONFIG = {
   instagram: "djwess_weslerhess",                 // usuário sem @
   soundcloud: "https://soundcloud.com/weslerdj",  // perfil
   soundcloudFaixa: "https://soundcloud.com/weslerdj", // o player toca o perfil (faixas mais recentes)
+  spotify: "https://open.spotify.com/artist/49b3RmFKHrfDUonqpn2Ymr", // perfil de artista
 };
 
 /* Ao vivo · vídeos do Instagram.
    Quando os MP4 chegarem em Entrada/Videos, eles são preparados em assets/videos/ e entram em "src" e "poster".
    Sem "src", o card vira um atalho para o post no Instagram. */
 const VIDEOS = [
+  { titulo: "Ao vivo · pista ao ar livre", post: "https://instagram.com/djwess_weslerhess", src: "assets/videos/aovivo-06.mp4", poster: "assets/videos/aovivo-06.webp" },
+  { titulo: "Ao vivo · na cabine", post: "https://instagram.com/djwess_weslerhess", src: "assets/videos/aovivo-07.mp4", poster: "assets/videos/aovivo-07.webp" },
+  { titulo: "Ao vivo · set", post: "https://instagram.com/djwess_weslerhess", src: "assets/videos/aovivo-08.mp4", poster: "assets/videos/aovivo-08.webp" },
   { titulo: "Ao vivo · telão", post: "https://www.instagram.com/p/DVDtPuNAHSp/", src: "assets/videos/aovivo-01.mp4", poster: "assets/videos/aovivo-01.webp" },
   { titulo: "Café da manhã · Carnatech", post: "https://www.instagram.com/p/DQ1heTcADZ8/", src: "assets/videos/aovivo-02.mp4", poster: "assets/videos/aovivo-02.webp" },
   { titulo: "Pista cheia", post: "https://www.instagram.com/p/Ddxk9iOACex/", src: "assets/videos/aovivo-03.mp4", poster: "assets/videos/aovivo-03.webp" },
-  { titulo: "Na cabine", post: "https://www.instagram.com/p/DSiEuc3gP3T/", src: "assets/videos/aovivo-04.mp4", poster: "assets/videos/aovivo-04.webp" },
   { titulo: "DJ Wess ao vivo", post: "https://www.instagram.com/p/DVWAOMxAIF7/", src: "assets/videos/aovivo-05.mp4", poster: "assets/videos/aovivo-05.webp" },
 ];
 
@@ -47,12 +50,14 @@ function linkDe(tipo) {
   if (tipo === "email" && CONFIG.email) return `mailto:${CONFIG.email}`;
   if (tipo === "instagram" && CONFIG.instagram) return `https://instagram.com/${CONFIG.instagram}`;
   if (tipo === "soundcloud" && CONFIG.soundcloud) return CONFIG.soundcloud;
+  if (tipo === "spotify" && CONFIG.spotify) return CONFIG.spotify;
   return null;
 }
 const textoDe = {
   email: () => CONFIG.email || A_DEFINIR("e-mail"),
   instagram: () => (CONFIG.instagram ? "@" + CONFIG.instagram : A_DEFINIR("Instagram")),
   soundcloud: () => (CONFIG.soundcloud ? CONFIG.soundcloud.replace(/^https?:\/\/(www\.)?/, "") : A_DEFINIR("link")),
+  spotify: () => (CONFIG.spotify ? "WessHess no Spotify" : A_DEFINIR("link")),
 };
 $$("[data-link]").forEach((a) => {
   const tipo = a.dataset.link;
@@ -78,7 +83,7 @@ $("#linha").innerHTML = TRAJETORIA.map((t, i) => `
     </div>
   </li>`).join("");
 
-/* Som: sem player; só o botão para seguir no SoundCloud (link em CONFIG.soundcloud) */
+/* Som: player do lançamento "Let Go" (Spotify) + botões para Spotify e SoundCloud */
 
 /* Ao vivo · Video Slide Show (com MP4) ou atalhos para os posts do Instagram (sem MP4) */
 const aoVivo = $("#aovivo-videos");

@@ -1,0 +1,35 @@
+/* Spotlight · cx-spotlight
+   Um facho de luz desfocado entra na diagonal e para apontando para o conteúdo; grade fina ao fundo. */
+.cx-spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cx-spotlight.cx-sp-grade {
+  background-image:
+    linear-gradient(to right, var(--cx-sp-linha, var(--linha)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cx-sp-linha, var(--linha)) 1px, transparent 1px);
+  background-size: var(--cx-sp-passo, 40px) var(--cx-sp-passo, 40px);
+}
+.cx-spotlight svg {
+  position: absolute;
+  top: -20%;
+  left: 15%;
+  width: 84%;
+  height: 169%;
+  color: var(--cx-sp-cor, var(--texto));
+  opacity: 0;
+  animation: cx-sp-entrar 2s ease .75s 1 forwards;
+}
+@media (max-width: 900px) {
+  .cx-spotlight svg { width: 138%; left: 0; top: -40%; }
+}
+@keyframes cx-sp-entrar {
+  0%   { opacity: 0; transform: translate(-72%, -62%) scale(.5); }
+  100% { opacity: 1; transform: translate(-50%, -40%) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cx-spotlight svg { animation: none; opacity: 1; transform: translate(-50%, -40%); }
+}
